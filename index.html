@@ -281,7 +281,6 @@
     .plan-features { display: flex; flex-direction: column; gap: 11px; font-size: 14.5px; flex: 1; }
     .plan-features div { display: flex; gap: 10px; }
     .plan-check { flex: none; display: inline-block; width: 6px; height: 6px; margin: 0.5em 4px 0 0; border-radius: 50%; background: #000; }
-    .plan-cross { color: #94a3b8; font-weight: 700; }
     .plan-btn { display: block; text-align: center; margin-top: 28px; font-size: 15px; font-weight: 600; padding: 13px; border-radius: 99px; text-decoration: none; transition: all 0.15s cubic-bezier(0.4,0,0.2,1); }
     .plan-btn.secondary { border: 1.5px solid var(--brand); color: var(--brand); }
     .plan-btn.secondary:hover { background: var(--brand-light); transform: translateY(-1px); }
@@ -744,13 +743,11 @@
           <div><span class="plan-check" aria-hidden="true"></span> Até 5 despesas por dia</div>
           <div><span class="plan-check" aria-hidden="true"></span> Divisão igual, por % ou por item</div>
           <div><span class="plan-check" aria-hidden="true"></span> Acerto via Pix + lembretes automáticos</div>
-          <div style="color:#94a3b8;"><span class="plan-cross">✕</span> Scanner de notas com IA</div>
-          <div style="color:#94a3b8;"><span class="plan-cross">✕</span> Estatísticas e extrato em PDF</div>
         </div>
         <a href="https://splity.app.br/register" class="plan-btn secondary">Criar conta grátis</a>
       </div>
       <div class="plan-card featured fade right" data-fade>
-        <div class="plan-popular">Mais popular</div>
+        <div class="plan-popular">Recomendado</div>
         <div class="plan-name">Premium</div>
         <div class="plan-price"><span class="amount" id="premium-amount">R$ 9,90</span><span class="period" id="premium-period"> /mês</span></div>
         <div class="billing-note" id="premium-equiv" style="margin:-14px 0 8px;"></div>
@@ -758,6 +755,7 @@
           <div><span class="plan-check" aria-hidden="true"></span> Despesas ilimitadas por dia</div>
           <div><span class="plan-check" aria-hidden="true"></span> Scanner de notas com IA</div>
           <div><span class="plan-check" aria-hidden="true"></span> Despesas recorrentes mensais</div>
+          <div><span class="plan-check" aria-hidden="true"></span> Gastos pessoais</div>
           <div><span class="plan-check" aria-hidden="true"></span> Estatísticas por grupo e controle geral de gastos com gráficos</div>
           <div><span class="plan-check" aria-hidden="true"></span> Extrato PDF do grupo</div>
         </div>
