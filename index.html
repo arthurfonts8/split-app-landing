@@ -132,7 +132,7 @@
 
     /* Cartões em volta do celular do topo: saem de trás dele na abertura e,
        na rolagem, andam em velocidades diferentes (sem balançar sozinhos). */
-    .showcase { position: relative; --pw: 290px; }
+    .showcase { position: relative; --pw: 320px; }
     .float { position: absolute; z-index: 4; text-align: left; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--text); border-radius: 16px; padding: 11px 15px 11px 11px; box-shadow: 0 14px 34px rgba(15,23,42,0.16); white-space: nowrap; font-size: 14px; font-weight: 700; line-height: 1.25; transform: translate3d(0, calc(var(--sy, 0) * var(--k) * 1px), 0); animation: floatIn 0.8s cubic-bezier(0.22,1,0.36,1) both; }
     .float small { display: block; font-size: 12px; font-weight: 500; }
     .float i { width: 36px; height: 36px; border-radius: 11px; background: var(--brand-light); display: grid; place-items: center; flex: none; }
@@ -144,7 +144,7 @@
     .float-4 { top: 82%; right: -70px; --k: -0.13; --from: -70px; animation-delay: 0.7s; }
     @keyframes floatIn { from { opacity: 0; translate: var(--from) 0; scale: 0.85; } to { opacity: 1; translate: 0 0; scale: 1; } }
     @media (max-width: 768px) {
-      .showcase { --pw: 236px; }
+      .showcase { --pw: min(272px, 70vw); }
       .float { font-size: 12px; padding: 8px 11px 8px 8px; gap: 8px; border-radius: 13px; }
       .float small { font-size: 11px; }
       .float i { width: 28px; height: 28px; border-radius: 9px; }
@@ -196,6 +196,24 @@
       #how h2 { margin-bottom: 24px; }
     }
     @media (prefers-reduced-motion: reduce) { .story-screen img { transform: none; transition: opacity 0.2s ease; } }
+    /* iPhone sempre inteiro e no formato certo, o maior que couber.
+       Computador: parado ao lado, trocando de tela. Celular: um por passo,
+       logo abaixo do texto, em tamanho que dá pra ler. */
+    .step-phone { display: none; }
+    @media (min-width: 769px) {
+      .story { --pw: min(350px, calc((100vh - 142px) * 0.46)); }
+      .story-visual { top: 94px; gap: 8px; }
+      /* o último passo termina na altura da base do celular, senão ele sobe antes da hora */
+      .story-steps { padding-bottom: max(0px, calc(var(--pw) * 1.087 - 11vh)); }
+    }
+    @media (max-width: 768px) {
+      .story { --pw: min(320px, 80vw); }
+      .story-visual { display: none; }
+      .story-step { min-height: 0; padding: 0 0 56px; }
+      .story-step:last-child { padding-bottom: 0; }
+      .story-step .step-num { width: 32px; height: 32px; font-size: 15px; margin-bottom: 10px; }
+      .step-phone { display: block; margin-top: 22px; }
+    }
 
     /* ── FEATURES ── */
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 20px; }
@@ -503,11 +521,11 @@
         <div class="story-dots"><button type="button" aria-label="Crie o grupo" class="on"></button><button type="button" aria-label="Registre cada gasto"></button><button type="button" aria-label="Cada um marca o que consumiu"></button><button type="button" aria-label="Veja quem paga quem"></button><button type="button" aria-label="Saiba para onde foi o dinheiro"></button></div>
       </div>
       <div class="story-steps">
-        <div class="story-step"><div class="step-num">1</div><h3>Crie o grupo</h3><p>Dê um nome e convide o pessoal pelo link. O saldo de todos os grupos fica logo na primeira tela.</p></div>
-        <div class="story-step"><div class="step-num">2</div><h3>Registre cada gasto</h3><p>Quem pagou, quanto foi e quem participa. No Premium, é só fotografar a nota que o Splity preenche.</p></div>
-        <div class="story-step"><div class="step-num">3</div><h3>Cada um marca o que consumiu</h3><p>No restaurante, cada pessoa escolhe os próprios itens no celular dela, e o serviço entra na proporção. Só quem escaneia precisa do Premium.</p></div>
-        <div class="story-step"><div class="step-num">4</div><h3>Veja quem paga quem</h3><p>O Splity calcula o menor número de transferências e mostra a chave Pix pronta para copiar.</p></div>
-        <div class="story-step"><div class="step-num">5</div><h3>Saiba para onde foi o dinheiro</h3><p>No Premium, um gráfico por categoria soma todos os grupos, mês a mês.</p></div>
+        <div class="story-step"><div class="step-num">1</div><h3>Crie o grupo</h3><p>Dê um nome e convide o pessoal pelo link. O saldo de todos os grupos fica logo na primeira tela.</p><div class="step-phone"><div class="phone"><div class="phone-screen"><img src="/telas/1-inicio.jpg" width="660" height="1434" loading="lazy" alt="Tela inicial com os grupos Apê, Viagem Búzios e Churrasco" /></div></div></div></div>
+        <div class="story-step"><div class="step-num">2</div><h3>Registre cada gasto</h3><p>Quem pagou, quanto foi e quem participa. No Premium, é só fotografar a nota que o Splity preenche.</p><div class="step-phone"><div class="phone"><div class="phone-screen"><img src="/telas/2-despesa.jpg" width="660" height="1434" loading="lazy" alt="Tela de nova despesa com o botão Escanear recibo" /></div></div></div></div>
+        <div class="story-step"><div class="step-num">3</div><h3>Cada um marca o que consumiu</h3><p>No restaurante, cada pessoa escolhe os próprios itens no celular dela, e o serviço entra na proporção. Só quem escaneia precisa do Premium.</p><div class="step-phone"><div class="phone"><div class="phone-screen"><img src="/telas/3-conta.jpg" width="660" height="1434" loading="lazy" alt="Conta de restaurante em aberto, com os itens e quem participou de cada um" /></div></div></div></div>
+        <div class="story-step"><div class="step-num">4</div><h3>Veja quem paga quem</h3><p>O Splity calcula o menor número de transferências e mostra a chave Pix pronta para copiar.</p><div class="step-phone"><div class="phone"><div class="phone-screen"><img src="/telas/4-resumo.jpg" width="660" height="1434" loading="lazy" alt="Resumo do grupo mostrando quem paga quem" /></div></div></div></div>
+        <div class="story-step"><div class="step-num">5</div><h3>Saiba para onde foi o dinheiro</h3><p>No Premium, um gráfico por categoria soma todos os grupos, mês a mês.</p><div class="step-phone"><div class="phone"><div class="phone-screen"><img src="/telas/5-gastos.jpg" width="660" height="1434" loading="lazy" alt="Gráfico de gastos do mês por categoria" /></div></div></div></div>
       </div>
     </div>
   </div>
@@ -746,7 +764,7 @@
   }
   function stepCenter(el) {
     const first = el.firstElementChild.getBoundingClientRect();
-    const last = el.lastElementChild.getBoundingClientRect();
+    const last = el.querySelector('p').getBoundingClientRect();
     return (first.top + last.bottom) / 2;
   }
   function show(n) {
