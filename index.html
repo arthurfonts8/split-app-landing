@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Splity</title>
-  <meta name="description" content="Churrasco, restaurante, viagem — o Splity divide as contas do grupo sem discussão e sem planilha. Cada um paga o que consumiu, simples assim." />
+  <title>Splity: divida contas em grupo e acerte no Pix</title>
+  <meta name="description" content="App para dividir contas de viagem, apê e restaurante. Escaneie a nota, cada um marca o que consumiu e o Splity mostra quem paga quem, com a chave Pix." />
   <link rel="canonical" href="https://www.splity.app.br/" />
   <meta name="theme-color" content="#4338ca" />
   <meta property="og:type" content="website" />
@@ -48,8 +48,8 @@
       --brand-light: #eef2ff;
       --brand-mid: #e0e7ff;
       --text: #0f172a;
-      --text-muted: #64748b;
-      --text-light: #94a3b8;
+      --text-muted: #0f172a;
+      --text-light: #0f172a;
       --bg: #ffffff;
       --bg-gray: #f8fafc;
       --border: #e2e8f0;
@@ -71,50 +71,38 @@
       line-height: 1.6;
     }
 
-    @keyframes ctaPulse {
-      0%, 100% { box-shadow: 0 4px 20px rgba(67,56,202,0.35); }
-      50% { box-shadow: 0 4px 28px rgba(67,56,202,0.55); }
-    }
-    @keyframes gradShift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-    .fade { opacity: 0; transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
-    .fade.left { transform: translateX(-32px); }
-    .fade.right { transform: translateX(32px); }
-    .fade.up { transform: translateY(24px); }
+    .fade { opacity: 0; transition: opacity 0.6s ease-out, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .fade.left, .fade.right, .fade.up { transform: translateY(20px); }
     .fade.visible { opacity: 1; transform: none; }
 
     /* Quem pede menos movimento no sistema ainda vê os elementos aparecerem
-       (opacidade), só sem o deslocamento e sem os loops que rodam pra
-       sempre (pulso do CTA, gradiente do hero). */
+       (opacidade), só sem o deslocamento. */
     @media (prefers-reduced-motion: reduce) {
-      #hero { animation: none; }
-      .hero-cta { animation: none; }
+      html { scroll-behavior: auto; }
       .fade.left, .fade.right, .fade.up { transform: none; }
     }
 
     /* ── NAV ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(255,255,255,0.78);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid #e2e8f0;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 1px 0 transparent;
+      transition: box-shadow 0.25s ease;
     }
+    nav.scrolled { box-shadow: 0 1px 0 rgba(15,23,42,0.08), 0 8px 24px rgba(15,23,42,0.04); }
     .nav-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
     .nav-logo { font-family: var(--font-brand); font-size: 30px; font-weight: 700; color: var(--brand); text-decoration: none; letter-spacing: -0.4px; }
     .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { text-decoration: none; transition: all 0.15s cubic-bezier(0.4,0,0.2,1); }
+    .nav-links a { text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1); }
     .nav-enter { font-size: 14px; font-weight: 600; color: var(--text); }
     .nav-enter:hover { color: var(--brand); }
     .nav-cta { font-size: 14px; font-weight: 600; color: #fff; background: var(--brand); padding: 10px 20px; border-radius: 99px; }
-    .nav-cta:hover { background: var(--brand-dark); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(67,56,202,0.3); }
+    .nav-cta:hover { background: var(--brand-dark); }
 
     /* ── HERO ── */
     #hero {
       background: linear-gradient(135deg, #ffffff 0%, #eef2ff 55%, #e0e7ff 100%);
-      background-size: 180% 180%;
-      animation: gradShift 14s ease infinite;
       padding: 100px 24px 70px;
       overflow: hidden;
     }
@@ -127,111 +115,91 @@
       display: inline-flex; align-items: center; gap: 10px;
       background: var(--brand); color: #fff; font-size: 16px; font-weight: 600;
       padding: 15px 30px; border-radius: 99px; text-decoration: none;
-      animation: ctaPulse 3.2s ease-in-out 3;
-      transition: all 0.15s cubic-bezier(0.4,0,0.2,1);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1);
     }
-    .hero-cta:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .hero-cta:hover { background: var(--brand-dark); }
     .hero-note { font-size: 13px; color: var(--text-light); margin-top: 16px; }
-    .hero-app { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--brand); text-decoration: none; border-bottom: 1.5px solid rgba(67,56,202,0.3); padding-bottom: 1px; }
+    .hero-app { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--brand); text-decoration: none; border-bottom: 1.5px solid rgba(67,56,202,0.3); padding-bottom: 1px; }
     .hero-app:hover { border-bottom-color: var(--brand); }
 
-    .hero-mockup-col { flex: 1 1 36%; min-width: 280px; display: flex; justify-content: flex-end; padding-right: 64px; box-sizing: border-box; }
-    .phone-outer { width: 289px; height: 629px; flex: none; }
-    .phone-scale { width: 402px; height: 874px; transform: scale(0.7188); transform-origin: top left; filter: drop-shadow(0 30px 60px rgba(15,23,42,0.25)); }
-    .ios-device { width: 402px; height: 874px; border-radius: 48px; background: #000; padding: 12px; box-sizing: border-box; position: relative; }
-    .ios-screen { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; position: relative; background: #f6f6fa; font-family: var(--font-ui); color: #191735; }
-    .ios-island { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); width: 126px; height: 37px; border-radius: 24px; background: #000; z-index: 50; }
-    .ios-status { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; padding: 22px 28px 0; font-size: 17px; font-weight: 600; }
-    .ios-content { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow-y: auto; padding: 76px 20px 120px; box-sizing: border-box; }
-    .ios-step { display: none; }
-    .ios-step.active { display: block; }
-    /* Barra de abas igual à do app no iOS 26: cápsula flutuante de vidro, com a
-       aba atual numa pílula. Some nas telas fora das abas (ex.: Adicionar amigos). */
-    .ios-tabbar {
-      position: absolute; left: 14px; right: 14px; bottom: 18px; height: 66px; z-index: 12;
-      background: rgba(255,255,255,0.66); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
-      border: 1px solid rgba(255,255,255,0.8); border-radius: 33px;
-      box-shadow: 0 10px 30px rgba(20,18,50,0.14), inset 0 1px 0 rgba(255,255,255,0.8);
-      display: flex; align-items: center; justify-content: space-around; padding: 6px; box-sizing: border-box;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+    .hero-mockup-col { flex: 1 1 36%; min-width: 280px; display: flex; justify-content: center; }
+
+    /* Celular com captura real do app */
+    .phone { position: relative; width: var(--pw); aspect-ratio: 660 / 1434; background: #0f172a; padding: calc(var(--pw) * 0.028); border-radius: calc(var(--pw) * 0.168); box-shadow: 0 30px 60px rgba(15,23,42,0.22); }
+    .phone-screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--pw) * 0.14); background: #fff; }
+    .phone-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .phone-screen::after { content: ''; position: absolute; top: 1.4%; left: 50%; width: 31%; height: 3.9%; transform: translateX(-50%); background: #000; border-radius: 99px; z-index: 3; }
+
+    /* Cartões em volta do celular do topo: saem de trás dele na abertura e,
+       na rolagem, andam em velocidades diferentes (sem balançar sozinhos). */
+    .showcase { position: relative; --pw: 290px; }
+    .float { position: absolute; z-index: 4; text-align: left; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--text); border-radius: 16px; padding: 11px 15px 11px 11px; box-shadow: 0 14px 34px rgba(15,23,42,0.16); white-space: nowrap; font-size: 14px; font-weight: 700; line-height: 1.25; transform: translate3d(0, calc(var(--sy, 0) * var(--k) * 1px), 0); animation: floatIn 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+    .float small { display: block; font-size: 12px; font-weight: 500; }
+    .float i { width: 36px; height: 36px; border-radius: 11px; background: var(--brand-light); display: grid; place-items: center; flex: none; }
+    .float svg { width: 19px; height: 19px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .float b { color: var(--brand); }
+    .float-1 { top: 7.5%; left: -132px; --k: -0.10; --from: 70px; animation-delay: 0.25s; }
+    .float-2 { top: 40%; right: -92px; --k: -0.18; --from: -70px; animation-delay: 0.4s; }
+    .float-3 { top: 63%; left: -84px; --k: -0.06; --from: 70px; animation-delay: 0.55s; }
+    .float-4 { top: 82%; right: -70px; --k: -0.13; --from: -70px; animation-delay: 0.7s; }
+    @keyframes floatIn { from { opacity: 0; translate: var(--from) 0; scale: 0.85; } to { opacity: 1; translate: 0 0; scale: 1; } }
+    @media (max-width: 768px) {
+      .showcase { --pw: 236px; }
+      .float { font-size: 12px; padding: 8px 11px 8px 8px; gap: 8px; border-radius: 13px; }
+      .float small { font-size: 11px; }
+      .float i { width: 28px; height: 28px; border-radius: 9px; }
+      .float svg { width: 15px; height: 15px; }
+      .float-1 { left: -50px; } .float-2 { right: -52px; } .float-3 { left: -46px; } .float-4 { right: -40px; }
     }
-    .ios-screen.no-tabbar .ios-tabbar { opacity: 0; transform: translateY(24px); pointer-events: none; }
-    .ios-tab { flex: 1; height: 100%; border-radius: 27px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #2b2a3d; transition: background 0.25s ease, color 0.25s ease; }
-    .ios-tab.active { color: var(--brand); background: rgba(120,120,140,0.16); }
-    .ios-tab span { font-size: 10.5px; font-weight: 600; }
+    /* Telas médias: sobra pouco à direita do celular */
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .showcase { --pw: 270px; }
+      .float-1 { left: -100px; } .float-2 { right: -22px; } .float-3 { left: -70px; } .float-4 { right: -18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .float { animation: none; transform: none; } }
 
-    /* Folha "Novo grupo", aviso e botão fixo da tela Adicionar amigos */
-    .mock-dim { position: absolute; inset: 0; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 20; }
-    .mock-dim.open { opacity: 1; }
-    .mock-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff; border-radius: 26px 26px 0 0; padding: 10px 20px 32px; transform: translateY(105%); transition: transform 0.42s cubic-bezier(0.32,0.72,0,1); }
-    .mock-sheet.open { transform: none; }
-    .mock-sheet-grab { width: 36px; height: 4px; border-radius: 2px; background: #e2e1ee; margin: 0 auto 14px; }
-    .mock-sheet-title { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
-    .mock-field-label { font-size: 13px; font-weight: 500; color: #7a7894; margin: 12px 0 6px; }
-    .mock-input { height: 48px; border-radius: 14px; border: 1px solid #e5e7eb; background: #f9fafb; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
-    .mock-placeholder { color: #9ca3af; }
-    .mock-btn-accent { height: 48px; border-radius: 16px; background: #4f46e5; color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: transform 0.15s ease, filter 0.15s ease; }
-    .mock-btn-accent.press { transform: scale(0.96); filter: brightness(0.88); }
-    .mock-sheet .mock-btn-accent.criar { margin-top: 18px; }
-    .mock-cta { position: absolute; left: 20px; right: 20px; bottom: 34px; z-index: 15; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease, filter 0.15s ease; }
-    .ios-screen.show-cta .mock-cta { opacity: 1; transform: none; }
-    .mock-cta.press { transform: scale(0.97) !important; filter: brightness(0.88); }
-    .mock-toast { position: absolute; left: 20px; right: 20px; bottom: 100px; z-index: 40; background: #1f1b3a; color: #fff; border-radius: 16px; padding: 13px 16px; font-size: 13.5px; font-weight: 500; opacity: 0; transform: translateY(12px); transition: opacity 0.3s ease, transform 0.3s ease; box-shadow: 0 10px 28px rgba(20,18,50,0.28); }
-    .mock-toast.show { opacity: 1; transform: none; }
-    .mock-saldo-sub { font-size: 11.5px; color: #8a88a3; margin-top: 2px; text-align: right; }
-    .mock-linkrow { border: 1.5px dashed #d9d8e6; border-radius: 14px; padding: 13px; text-align: center; font-size: 13.5px; font-weight: 500; color: #7a7894; margin: 0 0 14px; }
-    .mock-back { width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(20,18,50,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-
-    .mock-greet-name { font-size: 14px; color: #7a7894; }
-    .mock-greet-user { font-family: var(--font-ui); font-size: 26px; font-weight: 700; line-height: 1.1; }
-    .mock-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-ui); font-weight: 700; font-size: 17px; box-shadow: 0 4px 12px rgba(67,56,202,0.25); }
-    .mock-card { background: #fff; border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; box-shadow: 0 1px 3px rgba(20,18,50,0.05); transition: outline 0.3s ease; }
-    .mock-tile { background: #eef2ff; width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 23px; flex-shrink: 0; }
+    /* Cabeçalho dos cartões de exemplo (seção "Cada grupo tem o seu jeito") */
+    .mock-tile { background: #eef2ff; width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--brand); flex-shrink: 0; }
+    .mock-tile svg { width: 24px; height: 24px; }
     .mock-card-name { font-size: 15px; font-weight: 600; }
-    .mock-card-sub { font-size: 12.5px; color: #8a88a3; margin-top: 2px; }
-    .mock-fab { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700; transition: all 0.25s cubic-bezier(0.4,0,0.2,1); background: var(--brand-light); color: var(--brand); }
-    .mock-fab.active { background: var(--brand); color: #fff; transform: scale(1.08); box-shadow: 0 6px 16px rgba(67,56,202,0.35); }
-    .mock-friend { background: #fff; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 13px; box-shadow: 0 1px 3px rgba(20,18,50,0.05); }
-    .mock-friend-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-ui); font-weight: 700; font-size: 15px; flex-shrink: 0; }
-    .mock-check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #cbd5e1; background: transparent; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; margin-left: auto; }
-    .mock-check svg { opacity: 0; transition: opacity 0.15s ease; }
-    .mock-check.checked svg { opacity: 1; }
-    .mock-balance-card { background: var(--brand); border-radius: 20px; padding: 16px 18px; margin-top: 18px; color: #fff; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 14px 30px rgba(67,56,202,0.28); }
-
-    /* Card de saldo em gradiente, igual ao card real do app (GroupsPage) */
-    .mock-hero-balance { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border-radius: 20px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 14px 30px rgba(79,70,229,0.28); color: #fff; }
-    .mock-hero-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .mock-hero-label { font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 500; }
-    .mock-currency-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 3px 9px 3px 10px; font-size: 10.5px; font-weight: 600; }
-    .mock-hero-total { font-family: var(--font-ui); font-size: 27px; font-weight: 800; letter-spacing: -0.5px; }
-    .mock-hero-subs { display: flex; gap: 8px; margin-top: 14px; }
-    .mock-hero-sub { flex: 1; background: rgba(255,255,255,0.14); border-radius: 12px; padding: 8px 10px; }
-    .mock-hero-sub-label { font-size: 10px; color: rgba(255,255,255,0.75); margin-bottom: 2px; }
-    .mock-hero-sub-val { font-size: 13.5px; font-weight: 700; }
-
-    .mock-section-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .mock-section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #9b99b3; text-transform: uppercase; }
-    .mock-see-all { font-size: 12.5px; font-weight: 600; color: var(--brand); }
-    .mock-bell { width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(20,18,50,0.08); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; }
-    .mock-bell-dot { position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ef4444; border: 1.5px solid #fff; }
+    .mock-card-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
     /* ── SECTIONS ── */
-    section { padding: 110px 24px; }
+    /* Os blocos que entram pelo lado não criam rolagem horizontal ("clip" não atrapalha o celular fixo) */
+    main { overflow-x: clip; }
+    section { padding: 56px 24px; }
     .container { max-width: 1120px; margin: 0 auto; }
-    h2 { font-family: var(--font-ui); font-size: clamp(32px,4.8vw,56px); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; text-align: center; margin-bottom: 64px; }
+    h2 { font-family: var(--font-ui); font-size: clamp(32px,4.8vw,56px); font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; text-align: center; margin-bottom: 36px; }
 
     /* ── HOW IT WORKS ── */
     #how { background: var(--bg-gray); }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 36px; }
-    .step { text-align: center; padding: 0 12px; }
-    .step-num { width: 52px; height: 52px; border-radius: 50%; background: var(--brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-ui); font-size: 20px; font-weight: 700; margin-bottom: 18px; }
-    .step h3 { font-family: var(--font-ui); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .step p { font-size: 14.5px; color: var(--text-muted); }
+    /* O celular fica parado e troca de tela conforme o texto passa */
+    .story { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; --pw: min(300px, calc((100vh - 170px) * 0.46)); }
+    .story-visual { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 92px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .story-steps { grid-column: 1; grid-row: 1; padding: 2vh 0 0; }
+    .story-step { min-height: 34vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+    .story-step h3 { font-size: clamp(24px,2.6vw,32px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 10px; }
+    .story-step p { font-size: 17px; max-width: 420px; color: var(--text-muted); }
+    .story-screen img { opacity: 0; transform: scale(1.03); transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+    .story-screen img.on { opacity: 1; transform: none; }
+    .story-dots { display: flex; }
+    .story-dots button { width: 28px; height: 28px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+    .story-dots button::before { content: ''; width: 8px; height: 8px; border-radius: 99px; background: #c7d2fe; transition: width 0.25s ease, background 0.25s ease; }
+    .story-dots button.on::before { width: 22px; background: var(--brand); }
+    @media (max-width: 768px) {
+      .story { display: block; --pw: min(230px, calc(54svh * 0.45)); }
+      .story-visual { top: 66px; z-index: 3; background: var(--bg-gray); padding: 12px 0 4px; margin: 0 -20px; gap: 6px; }
+      .story-steps { padding: 0; }
+      .story-step { min-height: 40svh; align-items: center; text-align: center; justify-content: flex-start; padding-top: 22px; }
+      .story-step p { font-size: 16px; }
+      #how h2 { margin-bottom: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .story-screen img { transform: none; transition: opacity 0.2s ease; } }
 
     /* ── FEATURES ── */
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 20px; }
-    .feature-card { border: 1px solid var(--border); border-radius: 18px; padding: 28px; position: relative; transition: all 0.2s ease; }
-    .feature-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
+    .feature-card { border: 1px solid var(--border); border-radius: 18px; padding: 28px; position: relative; }
     .feature-icon { width: 44px; height: 44px; border-radius: 13px; background: var(--brand-light); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
     .feature-icon svg, .trust-item svg { width: 22px; height: 22px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .feature-card h3 { font-family: var(--font-ui); font-size: 18px; font-weight: 700; margin-bottom: 6px; }
@@ -239,24 +207,27 @@
     .feature-badge { position: absolute; top: 20px; right: 20px; background: var(--brand); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 99px; padding: 4px 10px; }
 
     /* ── ORIGIN ── */
-    #origin { background: var(--brand); padding: 100px 24px; }
+    #origin { background: var(--brand); padding: 56px 24px; }
     .origin-inner { max-width: 820px; margin: 0 auto; text-align: center; color: #fff; }
     .origin-quote { font-family: var(--font-ui); font-size: clamp(22px,3vw,32px); font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; }
     .origin-name { margin-top: 28px; font-size: 15px; font-weight: 600; }
-    .origin-role { font-size: 13px; opacity: 0.75; }
+    .origin-role { font-size: 13px; }
 
 
     .origin-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 99px; background: rgba(255,255,255,0.16); margin-bottom: 26px; }
     .origin-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 0 0 34px; }
     .origin-stat { background: rgba(255,255,255,0.12); border-radius: 18px; padding: 14px 22px; min-width: 150px; }
     .origin-stat b { display: block; font-family: var(--font-ui); font-size: 28px; font-weight: 800; letter-spacing: -0.6px; }
-    .origin-stat span { font-size: 13px; opacity: 0.75; }
+    .origin-stat span { font-size: 13px; }
     .origin-person { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 30px; text-align: left; }
     .origin-avatar { width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--brand); display: flex; align-items: center; justify-content: center; font-family: var(--font-ui); font-weight: 800; font-size: 19px; }
     .origin-person .origin-name { margin-top: 0; }
 
     /* ── PLANS ── */
     #plans { background: var(--bg-gray); }
+    .plan-note { font-size: 13px; text-align: center; margin-top: 10px; }
+    .nav-cta { white-space: nowrap; }
+    @media (max-width: 359px) { .nav-inner { padding-left: 14px !important; padding-right: 14px !important; } .nav-links { gap: 10px; } .nav-cta { font-size: 13px; padding: 9px 12px; } }
     .billing-toggle-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 24px 0 36px; }
     .billing-toggle { display: flex; align-items: center; gap: 12px; }
     .billing-toggle-label { font-size: 14px; font-weight: 600; color: var(--text-muted); transition: color 0.2s; }
@@ -268,10 +239,8 @@
     .savings-badge { background: var(--brand-light); color: var(--brand); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
     .billing-note { font-size: 12.5px; color: var(--text-muted); }
     .plans-grid { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 24px; align-items: stretch; }
-    .plan-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 34px; display: flex; flex-direction: column; transition: all 0.2s ease; }
-    .plan-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
+    .plan-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 34px; display: flex; flex-direction: column; }
     .plan-card.featured { border: 2px solid var(--brand); background: linear-gradient(160deg, #fff 0%, var(--brand-light) 100%); position: relative; }
-    .plan-card.featured:hover { box-shadow: 0 16px 34px rgba(67,56,202,0.18); }
     .plan-popular { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--brand); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 99px; padding: 5px 14px; white-space: nowrap; }
     .plan-name { font-family: var(--font-ui); font-size: 19px; font-weight: 700; }
     .plan-card.featured .plan-name { color: var(--brand); }
@@ -281,38 +250,36 @@
     .plan-features { display: flex; flex-direction: column; gap: 11px; font-size: 14.5px; flex: 1; }
     .plan-features div { display: flex; gap: 10px; }
     .plan-check { flex: none; display: inline-block; width: 6px; height: 6px; margin: 0.5em 4px 0 0; border-radius: 50%; background: #000; }
-    .plan-btn { display: block; text-align: center; margin-top: 28px; font-size: 15px; font-weight: 600; padding: 13px; border-radius: 99px; text-decoration: none; transition: all 0.15s cubic-bezier(0.4,0,0.2,1); }
+    .plan-btn { display: block; text-align: center; margin-top: 28px; font-size: 15px; font-weight: 600; padding: 13px; border-radius: 99px; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1); }
     .plan-btn.secondary { border: 1.5px solid var(--brand); color: var(--brand); }
-    .plan-btn.secondary:hover { background: var(--brand-light); transform: translateY(-1px); }
+    .plan-btn.secondary:hover { background: var(--brand-light); }
     .plan-btn.primary { background: var(--brand); color: #fff; }
-    .plan-btn.primary:hover { background: var(--brand-dark); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(67,56,202,0.35); }
+    .plan-btn.primary:hover { background: var(--brand-dark); }
 
 
     /* ── SITUAÇÕES ── */
-    #situations { padding: 90px 0 0; }
+    #situations { padding: 56px 0 0; }
     #situations > .container { padding: 0 24px; }
-    #situations h2 { margin-bottom: 14px; }
-    .sit-lead { text-align: center; color: var(--text-muted); font-size: 19px; letter-spacing: -0.011em; max-width: 580px; margin: 0 auto 64px; }
-    .sit { padding: 84px 24px; }
+    #situations h2 { margin-bottom: 16px; }
+    .sit-lead { text-align: center; color: var(--text-muted); font-size: 19px; letter-spacing: -0.011em; max-width: 580px; margin: 0 auto 36px; }
+    .sit { padding: 56px 24px; }
     .sit-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
     .sit.flip .sit-copy { order: 2; }
     .sit-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px; border-radius: 99px; margin-bottom: 18px; background: rgba(30,27,75,0.10); }
     .sit h3 { font-family: var(--font-ui); font-size: clamp(34px,5.4vw,68px); font-weight: 700; line-height: 1.03; letter-spacing: -0.035em; margin-bottom: 20px; }
-    .sit p { font-size: 19px; line-height: 1.5; letter-spacing: -0.011em; max-width: 460px; opacity: 0.82; }
+    .sit p { font-size: 19px; line-height: 1.5; letter-spacing: -0.011em; max-width: 460px; }
     .sit-viagem { background: var(--brand); color: #fff; }
     .sit-viagem .sit-tag { background: rgba(255,255,255,0.16); }
-    /* Seções por situação: só índigo e os tons dele (marca → lilás → azul-marinho → lilás forte) */
-    .sit-ape { background: #e0e7ff; color: #1e1b4b; }
+    /* Seções por situação: só índigo e os tons dele */
     .sit-churrasco { background: #1e1b4b; color: #fff; }
     .sit-churrasco .sit-tag { background: rgba(255,255,255,0.16); }
-    .sit-casal { background: #c7d2fe; color: #1e1b4b; }
 
     .sit-card { background: #fff; color: var(--text); border-radius: 26px; padding: 22px; max-width: 420px; width: 100%; justify-self: center; box-shadow: 0 28px 60px rgba(15,23,42,0.22); }
     .sit-card-head { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid #eef0f6; margin-bottom: 8px; }
     .sit-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: 14.5px; border-bottom: 1px solid #f3f4f8; }
-    .sit-row small { display: block; color: #8a88a3; font-size: 12px; margin-top: 1px; }
+    .sit-row small { display: block; color: var(--text-muted); font-size: 12px; margin-top: 1px; }
     .sit-row b { font-family: var(--font-ui); font-weight: 700; white-space: nowrap; }
-    .sit-sum { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 6px; font-size: 14px; color: #6b6a85; }
+    .sit-sum { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 6px; font-size: 14px; color: var(--text); }
     .sit-sum b { font-family: var(--font-ui); font-size: 22px; color: var(--text); letter-spacing: -0.4px; }
     .sit-pay { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--brand-light); border-radius: 16px; padding: 12px 14px; font-size: 13.5px; font-weight: 600; color: var(--brand-dark); }
     .sit-pay span { background: var(--brand); color: #fff; border-radius: 99px; padding: 6px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
@@ -341,7 +308,7 @@
 
     /* ── DEMONSTRAÇÃO: QUEM PAGA QUEM ── */
     #demo { background: #fff; }
-    .dm-lead { text-align: center; color: var(--text-muted); font-size: 19px; letter-spacing: -0.011em; max-width: 580px; margin: -40px auto 48px; }
+    .dm-lead { text-align: center; color: var(--text-muted); font-size: 19px; letter-spacing: -0.011em; max-width: 580px; margin: -20px auto 36px; }
     .dm-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 28px; align-items: start; max-width: 1040px; margin: 0 auto; }
     .dm-list { display: flex; flex-direction: column; gap: 14px; }
     .dm-exp { border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; background: #fff; }
@@ -361,35 +328,35 @@
     .dm-chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
     .dm-hint { font-size: 12.5px; color: var(--text-muted); margin-top: 10px; min-height: 18px; }
     .dm-result { background: #1e1b4b; color: #fff; border-radius: 24px; padding: 26px 24px; position: sticky; top: 92px; }
-    .dm-result h3 { font-family: var(--font-ui); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a5b4fc; margin-bottom: 12px; }
+    .dm-result h3 { font-family: var(--font-ui); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; margin-bottom: 12px; }
     .dm-transfer { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255,255,255,0.08); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
     .dm-transfer b { font-family: var(--font-ui); font-size: 17px; white-space: nowrap; }
-    .dm-arrow { color: #a5b4fc; margin: 0 4px; }
+    .dm-arrow { color: #fff; margin: 0 4px; }
     .dm-balances { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.14); }
     .dm-bal { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14.5px; }
     .dm-bal b { font-family: var(--font-ui); }
-    .dm-bal .pos { color: #c7d2fe; }
+    .dm-bal .pos { color: #fff; }
     .dm-bal .neg { color: #fca5a5; }
-    .dm-empty { color: #c7d2fe; font-size: 15px; padding: 6px 0; }
-    .dm-foot { margin-top: 18px; font-size: 12.5px; color: #a5b4fc; line-height: 1.5; }
+    .dm-empty { color: #fff; font-size: 15px; padding: 6px 0; }
+    .dm-foot { margin-top: 18px; font-size: 12.5px; color: #fff; line-height: 1.5; }
     .dm-reset { margin-top: 14px; background: none; border: 0; color: var(--brand); font: 600 14px var(--font-ui); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 860px) {
       .dm-grid { grid-template-columns: 1fr; }
       .dm-result { position: static; }
-      .dm-lead { margin-top: -28px; }
+      .dm-lead { margin-top: -20px; }
     }
 
     /* ── FINAL CTA ── */
-    #cta { background: var(--brand); padding: 100px 24px; text-align: center; }
+    #cta { background: var(--brand); padding: 56px 24px; text-align: center; }
     .cta-inner { max-width: 680px; margin: 0 auto; color: #fff; }
-    .cta-inner h2 { color: #fff; margin-bottom: 18px; }
-    .cta-inner p { font-size: 16px; opacity: 0.85; margin-bottom: 32px; }
-    .cta-btn { display: inline-block; background: #fff; color: var(--brand); font-size: 16px; font-weight: 700; padding: 15px 34px; border-radius: 99px; text-decoration: none; transition: all 0.15s cubic-bezier(0.4,0,0.2,1); }
-    .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(15,23,42,0.25); }
-    .cta-note { font-size: 13px; opacity: 0.7; margin-top: 16px; }
+    .cta-inner h2 { color: #fff; margin-bottom: 16px; }
+    .cta-inner p { font-size: 16px; margin-bottom: 32px; }
+    .cta-btn { display: inline-block; background: #fff; color: var(--brand); font-size: 16px; font-weight: 700; padding: 15px 34px; border-radius: 99px; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1); }
+    .cta-btn:hover { background: var(--brand-light); }
+    .cta-note { font-size: 13px; margin-top: 16px; }
 
     /* ── FOOTER ── */
-    footer { background: #0f172a; color: #94a3b8; padding: 36px 24px; }
+    footer { background: #0f172a; color: #fff; padding: 36px 24px; }
     /* Seções que antes herdavam o branco do body: fundo próprio, porque o
        body passa a ficar azul-escuro perto do fim da página (ver o script
        "Fim da página no iPhone"). */
@@ -407,11 +374,11 @@
     .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .footer-logo { font-family: var(--font-brand); font-size: 18px; font-weight: 700; color: #fff; }
     .footer-links { display: flex; gap: 24px; font-size: 13px; }
-    .footer-links a { color: #94a3b8; text-decoration: none; transition: color 0.15s; }
+    .footer-links a { color: #fff; text-decoration: none; transition: color 0.15s; }
     .footer-links a:hover { color: #fff; }
 
     @media (max-width: 768px) {
-      section { padding: 64px 20px; }
+      section { padding: 40px 20px; }
       /* No celular o topo usava a margem negativa do desktop (24px) com o
          recuo de 20px das seções: sobravam 4px de cada lado. */
       #hero { margin-left: -20px !important; margin-right: -20px !important; padding-left: 20px !important; padding-right: 20px !important; }
@@ -422,11 +389,50 @@
       .hero-inner { flex-direction: column; text-align: center; }
       .hero-text p { margin-left: auto; margin-right: auto; }
       .hero-mockup-col { justify-content: center; padding-right: 0; }
-      .sit { padding: 60px 20px; }
+      .sit { padding: 44px 20px; }
       .sit-inner { grid-template-columns: 1fr; gap: 36px; }
       .sit.flip .sit-copy { order: 0; }
     }
+
+    #demo { padding-bottom: 12px; }
+    #features { padding-top: 40px; }
+    #how { padding-bottom: 24px; }
+    @media (max-width: 768px) { #situations { padding-top: 40px; } }
+
+    /* Destaque "Cada um escolhe o seu" */
+    .feature-hero { max-width: 1120px; margin: 0 auto 20px; background: var(--brand); color: #fff; border-radius: 24px; padding: 36px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; text-align: left; }
+    .feature-hero h3 { font-size: clamp(26px,3vw,34px); line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .feature-hero p { font-size: 16px; line-height: 1.55; }
+    .feature-hero .feature-hero-tag { display: inline-block; background: #e0e7ff; color: var(--text); font-size: 12px; font-weight: 700; border-radius: 99px; padding: 3px 12px; margin-bottom: 14px; }
+    .feature-hero ul { list-style: none; display: grid; gap: 10px; }
+    .feature-hero li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; color: var(--text); border-radius: 14px; padding: 12px 16px; font-size: 15px; font-weight: 600; }
+    .feature-hero li small { display: block; font-size: 13px; font-weight: 400; }
+    .feature-hero li b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 768px) { .feature-hero { grid-template-columns: 1fr; padding: 26px 20px; gap: 22px; } }
+
+    /* Resposta no instante do toque */
+    .nav-cta:active, .hero-cta:active, .plan-btn:active, .cta-btn:active, .dm-reset:active { transform: scale(0.96); transition-duration: 0.08s; }
+    .nav-enter:active, .hero-app:active, .footer-links a:active, .faq-item summary:active { opacity: 0.6; }
+    a:focus-visible { outline: 3px solid rgba(67,56,202,0.55); outline-offset: 3px; }
+    #cta a:focus-visible, footer a:focus-visible { outline-color: #fff; }
+
+    /* Ajustes de acessibilidade do aparelho */
+    @media (prefers-reduced-transparency: reduce) { nav { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+    @media (prefers-contrast: more) {
+      nav { background: #fff; box-shadow: 0 1px 0 #0f172a; }
+      .feature-card, .plan-card, .faq-item, .dm-exp { border-color: #475569; }
+      .float { border: 1px solid #0f172a; }
+    }
+
+    /* Área de toque confortável nos links soltos */
+    .nav-enter { padding: 11px 4px; }
+    .hero-app { padding: 10px 0 4px; }
+    .footer-links a { display: inline-block; padding: 12px 0; }
+    .billing-toggle-track { border: 0; padding: 0; }
+    .billing-toggle-track::after { content: ''; position: absolute; inset: -10px; }
+    .billing-toggle-track:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
   </style>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Splity", "applicationCategory": "FinanceApplication", "operatingSystem": "iOS, Web", "inLanguage": "pt-BR", "url": "https://www.splity.app.br/", "description": "App para dividir contas em grupo e acertar no Pix.", "offers": [{"@type": "Offer", "name": "Básico", "price": "0", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Premium mensal", "price": "12.99", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Premium anual", "price": "129.90", "priceCurrency": "BRL"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Meus amigos precisam ter o Splity?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Quem não tem o app entra no grupo só com o nome, e você divide as despesas normalmente. Quando a pessoa quiser, ela cria a conta pelo convite (só nome, e-mail e senha) e assume o lugar dela, com tudo o que já foi lançado. Dá pra usar pelo app no iPhone ou pelo navegador."}}, {"@type": "Question", "name": "Como funciona o acerto via Pix?", "acceptedAnswer": {"@type": "Answer", "text": "No fechamento, o Splity mostra quem paga quem e a chave Pix de quem recebe, pronta pra copiar. O Pix em si você faz no app do seu banco, o Splity não movimenta dinheiro."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "O plano Básico é grátis para sempre, com até 5 despesas por dia. O Premium custa R$ 12,99 por mês (com 7 dias grátis para testar) ou R$ 129,90 por ano (12 meses pelo preço de 10). No iPhone com iOS 26.4 ou mais novo, o anual também pode ser pago em 12 parcelas de R$ 10,90, com compromisso de 12 meses. O Premium libera despesas ilimitadas, scanner de notas com IA, estatísticas e extrato em PDF."}}, {"@type": "Question", "name": "Como cancelo o Premium?", "acceptedAnswer": {"@type": "Answer", "text": "Direto nos Ajustes do iPhone, em Assinaturas. O cancelamento interrompe a renovação, e o acesso continua até o fim do período já pago."}}, {"@type": "Question", "name": "Funciona no Android?", "acceptedAnswer": {"@type": "Answer", "text": "Hoje o app está em beta para iPhone, e o Splity também abre no navegador do celular ou do computador. A versão Android está em desenvolvimento. Por enquanto, o Premium é assinado só pelo app do iPhone."}}, {"@type": "Question", "name": "Posso usar em viagem internacional?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, cada grupo pode usar uma moeda diferente. O app não faz conversão entre elas."}}, {"@type": "Question", "name": "Meus dados estão seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Tratamos seus dados conforme a LGPD. Os detalhes estão na Política de Privacidade, e você pode excluir a sua conta pelo próprio app, em Perfil."}}]}]</script>
 </head>
 <body>
 
@@ -435,142 +441,34 @@
     <a href="#topo" class="nav-logo">Splity</a>
     <div class="nav-links">
       <a href="https://splity.app.br/login" class="nav-enter">Entrar</a>
-      <a href="https://splity.app.br/register" class="nav-cta">Começar grátis</a>
+      <a href="https://splity.app.br/register" class="nav-cta">Criar conta grátis</a>
     </div>
   </div>
 </nav>
+
+<main>
 
 <!-- HERO -->
 <section id="topo" style="padding-top: 100px;">
   <div id="hero" style="margin: -90px -24px 0; padding: 100px 24px 70px;">
     <div class="hero-inner">
-      <div class="hero-text fade up" data-fade>
+      <div class="hero-text">
         <h1>A divisão que não <em>estraga a festa</em></h1>
         <p>Viagem, apê, churrasco: registre cada gasto em segundos e o Splity calcula quem paga quem. Sem planilha, sem climão, sem "depois a gente vê".</p>
-        <a href="#plans" class="hero-cta">Experimentar grátis <span style="font-family:var(--font-ui);">→</span></a>
-        <p class="hero-note">7 dias Premium grátis · Cancele antes e não paga nada</p>
+        <a href="https://splity.app.br/register" class="hero-cta">Criar conta grátis <span style="font-family:var(--font-ui);">→</span></a>
+        <p class="hero-note">7 dias Premium grátis no iPhone · Cancele até 24h antes do fim e não paga nada</p>
         <a class="hero-app" href="https://testflight.apple.com/join/ZAApR7mg" target="_blank" rel="noopener">Baixar o app para iPhone (beta) →</a>
       </div>
 
-      <div class="hero-mockup-col fade right" data-fade>
-        <div class="phone-outer">
-          <div class="phone-scale">
-            <div class="ios-device">
-              <div class="ios-island"></div>
-              <div class="ios-screen">
-                <div class="ios-status">
-                  <span>9:41</span>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="0.7" fill="#000"/><rect x="4.8" y="5" width="3.2" height="7" rx="0.7" fill="#000"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx="0.7" fill="#000"/><rect x="14.4" y="0" width="3.2" height="12" rx="0.7" fill="#000"/></svg>
-                    <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z" fill="#000"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z" fill="#000"/><circle cx="8.5" cy="10.5" r="1.5" fill="#000"/></svg>
-                    <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" stroke="#000" stroke-opacity="0.35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#000"/><path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill="#000" fill-opacity="0.4"/></svg>
-                  </div>
-                </div>
-
-                <div class="ios-content">
-                  <!-- passo: início -->
-                  <div class="ios-step active" data-step="inicio">
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
-                      <div><div class="mock-greet-name">Olá,</div><div class="mock-greet-user">Arthur!</div></div>
-                      <div style="display:flex;align-items:center;gap:10px;">
-                        <div class="mock-bell"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7a7894" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="mock-bell-dot"></div></div>
-                        <div class="mock-avatar">A</div>
-                      </div>
-                    </div>
-
-                    <div class="mock-hero-balance">
-                      <div class="mock-hero-top">
-                        <span class="mock-hero-label">Saldo total</span>
-                        <span class="mock-currency-pill">em Real <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-                      </div>
-                      <div class="mock-hero-total">+R$ 100,00</div>
-                      <div class="mock-hero-subs">
-                        <div class="mock-hero-sub"><div class="mock-hero-sub-label">te devem</div><div class="mock-hero-sub-val">R$ 118,00</div></div>
-                        <div class="mock-hero-sub"><div class="mock-hero-sub-label">você deve</div><div class="mock-hero-sub-val">R$ 18,00</div></div>
-                      </div>
-                    </div>
-
-                    <div class="mock-section-row">
-                      <span class="mock-section-label">Meus grupos</span>
-                      <span class="mock-see-all">Ver todos →</span>
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:10px;">
-                      <div class="mock-card"><div class="mock-tile">🎂</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Aniversário Mafê</div><div class="mock-card-sub">4 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#ef4444;">−R$ 18,00</div><div class="mock-saldo-sub">seu saldo</div></div></div>
-                      <div class="mock-card"><div class="mock-tile">✈️</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Viagem Buenos Aires</div><div class="mock-card-sub">3 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#4f46e5;">+R$ 48,00</div><div class="mock-saldo-sub">seu saldo</div></div></div>
-                      <div class="mock-card"><div class="mock-tile">🍕</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Pizza</div><div class="mock-card-sub">3 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#4f46e5;">+R$ 70,00</div><div class="mock-saldo-sub">seu saldo</div></div></div>
-                    </div>
-                  </div>
-
-                  <!-- passo: aba Grupos (antes de criar) -->
-                  <div class="ios-step" data-step="grupos">
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-                      <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;">Grupos</div>
-                      <div style="display:flex;align-items:center;gap:14px;">
-                        <span style="font-size:14px;font-weight:600;color:var(--brand);">Editar</span>
-                        <div class="mock-fab" id="fabBtn" style="width:36px;height:36px;padding:0;border-radius:50%;justify-content:center;"><span style="font-size:19px;line-height:1;">+</span></div>
-                      </div>
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:10px;">
-                      <div class="mock-card"><div class="mock-tile">🎂</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Aniversário Mafê</div><div class="mock-card-sub">4 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#ef4444;">−R$ 18,00</div><div class="mock-saldo-sub">seu saldo</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-left:-4px;"><polyline points="9 6 15 12 9 18"/></svg></div>
-                      <div class="mock-card"><div class="mock-tile">✈️</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Viagem Buenos Aires</div><div class="mock-card-sub">3 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#4f46e5;">+R$ 48,00</div><div class="mock-saldo-sub">seu saldo</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-left:-4px;"><polyline points="9 6 15 12 9 18"/></svg></div>
-                      <div class="mock-card"><div class="mock-tile">🍕</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Pizza</div><div class="mock-card-sub">3 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#4f46e5;">+R$ 70,00</div><div class="mock-saldo-sub">seu saldo</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-left:-4px;"><polyline points="9 6 15 12 9 18"/></svg></div>
-                      <div class="mock-card"><div class="mock-tile">🍽️</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Almoço Domingo</div><div class="mock-card-sub">3 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#4f46e5;">+R$ 0,00</div><div class="mock-saldo-sub">seu saldo</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-left:-4px;"><polyline points="9 6 15 12 9 18"/></svg></div>
-                    </div>
-                  </div>
-
-                  <!-- passo: Adicionar amigos (página fora das abas: sem barra de abas) -->
-                  <div class="ios-step" data-step="amigos">
-                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-                      <div class="mock-back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#191735" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>
-                      <div style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;">Adicionar amigos</div>
-                    </div>
-                    <div class="mock-linkrow">🔗 Ou compartilhar link de convite</div>
-                    <div id="amigosList" style="display:flex;flex-direction:column;gap:10px;"></div>
-                  </div>
-
-                  <!-- passo: aba Grupos (depois de criar) -->
-                  <div class="ios-step" data-step="grupos-home">
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
-                      <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;">Grupos</div>
-                      <div style="display:flex;align-items:center;gap:14px;">
-                        <span style="font-size:14px;font-weight:600;color:var(--brand);">Editar</span>
-                        <div style="width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;box-shadow:0 6px 16px rgba(67,56,202,0.35);">+</div>
-                      </div>
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:10px;">
-                      <div class="mock-card" id="novoGrupoCard"><div class="mock-tile">🍖</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Churrasco</div><div class="mock-card-sub">1 membro</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#4f46e5;">+R$ 0,00</div><div class="mock-saldo-sub">seu saldo</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-left:-4px;"><polyline points="9 6 15 12 9 18"/></svg></div>
-                      <div class="mock-card"><div class="mock-tile">🎂</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Aniversário Mafê</div><div class="mock-card-sub">4 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#ef4444;">−R$ 18,00</div><div class="mock-saldo-sub">seu saldo</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-left:-4px;"><polyline points="9 6 15 12 9 18"/></svg></div>
-                      <div class="mock-card"><div class="mock-tile">✈️</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Viagem Buenos Aires</div><div class="mock-card-sub">3 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#4f46e5;">+R$ 48,00</div><div class="mock-saldo-sub">seu saldo</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-left:-4px;"><polyline points="9 6 15 12 9 18"/></svg></div>
-                      <div class="mock-card"><div class="mock-tile">🍕</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Pizza</div><div class="mock-card-sub">3 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#4f46e5;">+R$ 70,00</div><div class="mock-saldo-sub">seu saldo</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-left:-4px;"><polyline points="9 6 15 12 9 18"/></svg></div>
-                      <div class="mock-card"><div class="mock-tile">🍽️</div><div style="flex:1;min-width:0;"><div class="mock-card-name">Almoço Domingo</div><div class="mock-card-sub">3 membros</div></div><div style="text-align:right;flex-shrink:0;"><div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#4f46e5;">+R$ 0,00</div><div class="mock-saldo-sub">seu saldo</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b6b4c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-left:-4px;"><polyline points="9 6 15 12 9 18"/></svg></div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mock-dim" id="mockDim"></div>
-                <div class="mock-sheet" id="mockSheet" aria-hidden="true">
-                  <div class="mock-sheet-grab"></div>
-                  <div class="mock-sheet-title">Novo grupo</div>
-                  <div class="mock-field-label" style="margin-top:0;">Nome do grupo</div>
-                  <div class="mock-input"><span><span id="nomeDigitado"></span><span id="cursorPipe" style="opacity:0.55;">|</span><span class="mock-placeholder" id="nomePlaceholder">Ex: Apartamento, Viagem RJ</span></span></div>
-                  <div class="mock-field-label">Ícone do grupo</div>
-                  <div class="mock-btn-accent" id="iconBtn">Adicionar ícone</div>
-                  <div class="mock-field-label">Moeda</div>
-                  <div class="mock-input"><span>🇧🇷 Real brasileiro (R$)</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b6a85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
-                  <div class="mock-btn-accent criar" id="criarBtn">Criar grupo</div>
-                </div>
-                <div class="mock-btn-accent mock-cta" id="mockCta">Convidar 0 pessoas</div>
-                <div class="mock-toast" id="mockToast">Convites enviados! Cada pessoa recebe uma notificação.</div>
-
-                <div class="ios-tabbar">
-                  <div class="ios-tab active" data-tab="inicio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>Início</span></div>
-                  <div class="ios-tab" data-tab="grupos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Grupos</span></div>
-                  <div class="ios-tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg><span>Gastos</span></div>
-                  <div class="ios-tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.3 3-6 7-6s7 2.7 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Perfil</span></div>
-                </div>
-              </div>
-            </div>
+      <div class="hero-mockup-col">
+        <div class="showcase">
+          <div class="phone">
+            <div class="phone-screen"><img src="/telas/1-inicio.jpg" width="660" height="1434" alt="Tela inicial do Splity com o saldo dos grupos" fetchpriority="high" /></div>
           </div>
+          <div class="float float-1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i><span>Fabi te deve <b>R$ 84,15</b><small>Viagem Búzios</small></span></div>
+          <div class="float float-2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L22 7H5.1"/></svg></i><span>Mercado · R$ 386,40<small>Você pagou</small></span></div>
+          <div class="float float-3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></svg></i><span>Chave Pix copiada<small>É só colar no banco</small></span></div>
+          <div class="float float-4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></i><span>Tudo acertado<small>Futebol de quinta</small></span></div>
         </div>
       </div>
     </div>
@@ -591,10 +489,26 @@
 <section id="how">
   <div class="container">
     <h2 class="fade up" data-fade>Menos de 1 minuto para organizar o grupo</h2>
-    <div class="steps">
-      <div class="step fade up" data-fade><div class="step-num">1</div><h3>Crie o grupo</h3><p>Dê um nome e convide o pessoal pelo link. Cada um entra no grupo em segundos.</p></div>
-      <div class="step fade up" data-fade><div class="step-num">2</div><h3>Registre cada gasto</h3><p>Quem pagou lança na hora: valor, categoria e quem participa. O saldo de cada um atualiza automaticamente.</p></div>
-      <div class="step fade up" data-fade><div class="step-num">3</div><h3>Feche as contas</h3><p>O Splity calcula o menor número de transferências e mostra quem paga quem com chave Pix pronta para copiar.</p></div>
+    <div class="story">
+      <div class="story-visual">
+        <div class="phone">
+          <div class="phone-screen story-screen">
+            <img src="/telas/1-inicio.jpg" width="660" height="1434" loading="lazy" alt="Tela inicial com os grupos Apê, Viagem Búzios e Churrasco" class="on" />
+            <img src="/telas/2-despesa.jpg" width="660" height="1434" loading="lazy" alt="Tela de nova despesa com o botão Escanear recibo" aria-hidden="true" />
+            <img src="/telas/3-conta.jpg" width="660" height="1434" loading="lazy" alt="Conta de restaurante em aberto, com os itens e quem participou de cada um" aria-hidden="true" />
+            <img src="/telas/4-resumo.jpg" width="660" height="1434" loading="lazy" alt="Resumo do grupo mostrando quem paga quem" aria-hidden="true" />
+            <img src="/telas/5-gastos.jpg" width="660" height="1434" loading="lazy" alt="Gráfico de gastos do mês por categoria" aria-hidden="true" />
+          </div>
+        </div>
+        <div class="story-dots"><button type="button" aria-label="Crie o grupo" class="on"></button><button type="button" aria-label="Registre cada gasto"></button><button type="button" aria-label="Cada um marca o que consumiu"></button><button type="button" aria-label="Veja quem paga quem"></button><button type="button" aria-label="Saiba para onde foi o dinheiro"></button></div>
+      </div>
+      <div class="story-steps">
+        <div class="story-step"><div class="step-num">1</div><h3>Crie o grupo</h3><p>Dê um nome e convide o pessoal pelo link. O saldo de todos os grupos fica logo na primeira tela.</p></div>
+        <div class="story-step"><div class="step-num">2</div><h3>Registre cada gasto</h3><p>Quem pagou, quanto foi e quem participa. No Premium, é só fotografar a nota que o Splity preenche.</p></div>
+        <div class="story-step"><div class="step-num">3</div><h3>Cada um marca o que consumiu</h3><p>No restaurante, cada pessoa escolhe os próprios itens no celular dela, e o serviço entra na proporção. Só quem escaneia precisa do Premium.</p></div>
+        <div class="story-step"><div class="step-num">4</div><h3>Veja quem paga quem</h3><p>O Splity calcula o menor número de transferências e mostra a chave Pix pronta para copiar.</p></div>
+        <div class="story-step"><div class="step-num">5</div><h3>Saiba para onde foi o dinheiro</h3><p>No Premium, um gráfico por categoria soma todos os grupos, mês a mês.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -603,7 +517,7 @@
 <section id="situations">
   <div class="container">
     <h2 class="fade up" data-fade>Cada grupo tem o seu jeito de dividir</h2>
-    <p class="sit-lead fade up" data-fade>Do churrasco de sábado ao aluguel do mês: o Splity se adapta ao jeito que o seu grupo combinou.</p>
+    <p class="sit-lead fade up" data-fade>Do churrasco de sábado ao aluguel do mês: o Splity se adapta ao seu grupo.</p>
   </div>
   <div class="sit sit-viagem">
     <div class="sit-inner">
@@ -613,55 +527,24 @@
         <p>Mercado, gasolina, pedágio, lanche no parque. Cada um lança o que pagou e, no fim, o Splity diz quem paga quem.</p>
       </div>
       <div class="sit-card fade up" data-fade>
-          <div class="sit-card-head"><div class="mock-tile">✈️</div><div><div class="mock-card-name">Viagem Orlando</div><div class="mock-card-sub">7 membros</div></div></div>
+          <div class="sit-card-head"><div class="mock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div><div><div class="mock-card-name">Viagem Orlando</div><div class="mock-card-sub">7 membros</div></div></div>
           <div class="sit-row"><div>Mercado<small>pago por Arthur</small></div><b>R$&nbsp;420,00</b></div><div class="sit-row"><div>Gasolina<small>pago por Alexandre</small></div><b>R$&nbsp;210,00</b></div><div class="sit-row"><div>Pedágio<small>pago por Isis</small></div><b>R$&nbsp;70,00</b></div>
-          <div class="sit-sum"><span>Cada um fica com</span><b>R$&nbsp;100,00</b></div>
           <div class="sit-pay">Pedro → Arthur · R$&nbsp;100,00<span>Copiar Pix</span></div>
         </div>
     </div>
   </div>
-  <div class="sit sit-ape flip">
-    <div class="sit-inner">
-      <div class="sit-copy fade up" data-fade>
-        <span class="sit-tag">Apê e república</span>
-        <h3>Conta que se repete todo mês, lançada sozinha.</h3>
-        <p>Aluguel, luz, internet. Cadastre uma vez como despesa recorrente e o grupo para de cobrar um ao outro todo dia 5.</p>
-      </div>
-      <div class="sit-card fade up" data-fade>
-          <div class="sit-card-head"><div class="mock-tile">🏠</div><div><div class="mock-card-name">Apê</div><div class="mock-card-sub">3 membros</div></div></div>
-          <div class="sit-row"><div>Aluguel<small>pago por Arthur · todo mês</small></div><b>R$&nbsp;1.800,00</b></div><div class="sit-row"><div>Luz<small>pago por Arthur · todo mês</small></div><b>R$&nbsp;180,00</b></div><div class="sit-row"><div>Internet<small>pago por Arthur · todo mês</small></div><b>R$&nbsp;120,00</b></div>
-          <div class="sit-sum"><span>Cada um fica com</span><b>R$&nbsp;700,00</b></div>
-          <div class="sit-pay">Fabi → Arthur · R$&nbsp;700,00<span>Copiar Pix</span></div>
-        </div>
-    </div>
-  </div>
-  <div class="sit sit-churrasco">
+  <div class="sit sit-churrasco flip">
     <div class="sit-inner">
       <div class="sit-copy fade up" data-fade>
         <span class="sit-tag">Churrasco e rolé</span>
         <h3>Quem bebeu paga a cerveja. Quem não bebeu, não paga.</h3>
-        <p>Divida igual, por porcentagem ou por item. Cada despesa do jeito que o grupo combinou, sem discussão na hora de pagar.</p>
+        <p>Divida igual ou por valor, só entre quem participou. Sem discussão na hora de pagar.</p>
       </div>
       <div class="sit-card fade up" data-fade>
-          <div class="sit-card-head"><div class="mock-tile">🍖</div><div><div class="mock-card-name">Churrasco do Alexandre</div><div class="mock-card-sub">5 membros</div></div></div>
-          <div class="sit-row"><div>Carne e carvão<small>dividido igual · 5 pessoas</small></div><b>R$&nbsp;310,00</b></div><div class="sit-row"><div>Cerveja<small>só quem bebeu · 3 pessoas</small></div><b>R$&nbsp;90,00</b></div><div class="sit-row"><div>Por pessoa<small>sem álcool · com cerveja</small></div><b>R$&nbsp;62 · R$&nbsp;92</b></div>
+          <div class="sit-card-head"><div class="mock-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></svg></div><div><div class="mock-card-name">Churrasco do Alexandre</div><div class="mock-card-sub">5 membros</div></div></div>
+          <div class="sit-row"><div>Carne e carvão<small>dividido igual · 5 pessoas</small></div><b>R$&nbsp;310,00</b></div><div class="sit-row"><div>Cerveja<small>só quem bebeu · 3 pessoas</small></div><b>R$&nbsp;90,00</b></div>
           <div class="sit-sum"><span>Total do churrasco</span><b>R$&nbsp;400,00</b></div>
           <div class="sit-pay">Arthur → Pedro · R$&nbsp;62,00<span>Copiar Pix</span></div>
-        </div>
-    </div>
-  </div>
-  <div class="sit sit-casal flip">
-    <div class="sit-inner">
-      <div class="sit-copy fade up" data-fade>
-        <span class="sit-tag">Casal</span>
-        <h3>Proporcional à renda, sem planilha escondida.</h3>
-        <p>Nem todo casal divide meio a meio. Defina a porcentagem de cada um e a conta do mês fecha certo.</p>
-      </div>
-      <div class="sit-card fade up" data-fade>
-          <div class="sit-card-head"><div class="mock-tile">🏠</div><div><div class="mock-card-name">Casa</div><div class="mock-card-sub">2 membros</div></div></div>
-          <div class="sit-row"><div>Mercado<small>pago por David · 40%</small></div><b>R$&nbsp;380,00</b></div><div class="sit-row"><div>Jantar<small>pago por Isis · 60%</small></div><b>R$&nbsp;220,00</b></div><div class="sit-row"><div>Condomínio<small>pago por David · 40%</small></div><b>R$&nbsp;100,00</b></div>
-          <div class="sit-sum"><span>Isis deve a David</span><b>R$&nbsp;200,00</b></div>
-          <div class="sit-pay">Isis → David · R$&nbsp;200,00<span>Copiar Pix</span></div>
         </div>
     </div>
   </div>
@@ -692,13 +575,25 @@
 <section id="features">
   <div class="container">
     <h2 class="fade up" data-fade>Feito para a vida em grupo</h2>
+    <div class="feature-hero fade up" data-fade>
+      <div>
+        <p class="feature-hero-tag">Novo</p>
+        <h3>Cada um escolhe o seu</h3>
+        <p>Escaneou a nota do restaurante? Cada pessoa marca no próprio celular o que consumiu, e o Splity faz a conta com o serviço. Só quem escaneia precisa do Premium</p>
+      </div>
+      <ul aria-label="Exemplo de conta">
+        <li><span>Frango à parmegiana<small>Todos</small></span><b>R$&nbsp;170,00</b></li>
+        <li><span>4x Empadinha de camarão<small>Pedro, Fabi e Duda</small></span><b>R$&nbsp;48,00</b></li>
+        <li><span>3x Chopp<small>Você, Pedro e Fabi</small></span><b>R$&nbsp;24,00</b></li>
+      </ul>
+    </div>
     <div class="features-grid">
-      <div class="feature-card fade left" data-fade><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="18" r="1.4"/></svg></div><h3>Divisão inteligente</h3><p>Igual, por porcentagem ou por item, cada despesa do jeito que o grupo combinou.</p></div>
-      <div class="feature-card fade right" data-fade><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div><h3>Acerto via Pix</h3><p>No fechamento, a chave Pix de quem recebe aparece pronta para copiar. Quitou, sumiu da lista.</p></div>
-      <div class="feature-card fade left" data-fade><div class="feature-badge">Premium</div><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div><h3>Scanner de notas com IA</h3><p>Fotografe a nota fiscal e o Splity lança valor, itens e categoria sozinho.</p></div>
-      <div class="feature-card fade right" data-fade><div class="feature-badge">Premium</div><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg></div><h3>Grupos ilimitados</h3><p>Viagem, apê, futebol de quinta e o que mais aparecer. Sem limite de grupos ou membros.</p></div>
-      <div class="feature-card fade left" data-fade><div class="feature-badge">Premium</div><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><h3>Controle de gastos</h3><p>Veja o resumo de tudo o que você gastou em todos os grupos, com gráfico por categoria. Sem abrir grupo por grupo.</p></div>
-      <div class="feature-card fade right" data-fade><div class="feature-badge">Premium</div><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div><h3>Despesas recorrentes</h3><p>Aluguel, condomínio, internet: cadastre uma vez e o Splity lança todo mês, sozinho. Ninguém esquece de dividir.</p></div>
+      <div class="feature-card fade left" data-fade><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="18" r="1.4"/></svg></div><h3>Divisão inteligente</h3><p>Igual ou por valor, cada despesa do jeito que o grupo combinou</p></div>
+      <div class="feature-card fade right" data-fade><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div><h3>Acerto via Pix</h3><p>No fechamento, a chave Pix de quem recebe aparece pronta para copiar. Quitou, sumiu da lista</p></div>
+      <div class="feature-card fade left" data-fade><div class="feature-badge">Premium</div><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div><h3>Scanner de notas com IA</h3><p>Fotografe a nota fiscal e o Splity preenche valor, itens e categoria. Você só confere</p></div>
+      <div class="feature-card fade right" data-fade><div class="feature-badge">Premium</div><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></svg></div><h3>Grupos ilimitados</h3><p>Viagem, apê, futebol de quinta: crie quantos quiser. No Básico, são até 10</p></div>
+      <div class="feature-card fade left" data-fade><div class="feature-badge">Premium</div><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><h3>Controle de gastos</h3><p>Veja o resumo de tudo o que você gastou em todos os grupos, com gráfico por categoria. Sem abrir grupo por grupo</p></div>
+      <div class="feature-card fade right" data-fade><div class="feature-badge">Premium</div><div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div><h3>Despesas recorrentes</h3><p>Aluguel, condomínio, internet: cadastre uma vez e o Splity lança todo mês, sozinho. Ninguém esquece de dividir</p></div>
     </div>
   </div>
 </section>
@@ -714,24 +609,24 @@
     </div>
     <div class="origin-quote">"Em 2024 viajei pra Orlando com a família, 7 pessoas dividindo tudo: mercado, gasolina, pedágio, lanche no parque. Quase todo dia a gente sentava com um monte de nota fiscal tentando lembrar quem tinha pago o quê. Levava horas na calculadora só pra descobrir que eu devia R$23 pro meu cunhado e ele me devia R$40. Foi aí que decidi que ninguém deveria perder tempo com essas contas chatas."</div>
     <div class="origin-person"><div class="origin-avatar">A</div><div><div class="origin-name">Arthur</div><div class="origin-role">Criador do Splity</div></div></div>
-    <p style="max-width:520px;margin:24px auto 0;color:rgba(255,255,255,0.75);font-size:14.5px;line-height:1.6;">Testei os apps de divisão que existiam por aí, mas nenhum falava a língua nem entendia o jeito brasileiro de dividir conta: sem Pix, sem nota fiscal daqui. O Splity nasceu pra resolver isso: feito 100% pensando no Brasil.</p>
+    <p style="max-width:520px;margin:24px auto 0;color:#fff;font-size:14.5px;line-height:1.6;">Testei os apps de divisão que existiam por aí, mas nenhum falava a língua nem entendia o jeito brasileiro de dividir conta: sem Pix, sem nota fiscal daqui. O Splity nasceu pra resolver isso: feito 100% pensando no Brasil.</p>
   </div>
 </section>
 
 <!-- PLANS -->
 <section id="plans">
   <div class="container">
-    <h2 class="fade up" data-fade>Comece grátis. Evolua quando o grupo crescer.</h2>
+    <h2 class="fade up" data-fade>Comece grátis. Assine quando precisar de mais.</h2>
 
     <div class="billing-toggle-wrap">
       <div class="billing-toggle">
         <span class="billing-toggle-label active" id="label-mensal">Mensal</span>
-        <div class="billing-toggle-track" id="billing-track" onclick="toggleBilling()">
-          <div class="billing-toggle-thumb"></div>
-        </div>
+        <button type="button" role="switch" aria-checked="false" aria-label="Cobrança anual" class="billing-toggle-track" id="billing-track" onclick="toggleBilling()">
+          <span class="billing-toggle-thumb"></span>
+        </button>
         <span class="billing-toggle-label" id="label-anual">Anual <span class="savings-badge">12 por 10</span></span>
       </div>
-      <span class="billing-note" id="billing-note">Cobrança mensal recorrente pela App Store ou Google Play</span>
+      <span class="billing-note" id="billing-note">Cobrança mensal recorrente pela App Store</span>
     </div>
 
     <div class="plans-grid">
@@ -741,7 +636,7 @@
         <div class="plan-features">
           <div><span class="plan-check" aria-hidden="true"></span> Até 10 grupos</div>
           <div><span class="plan-check" aria-hidden="true"></span> Até 5 despesas por dia</div>
-          <div><span class="plan-check" aria-hidden="true"></span> Divisão igual, por % ou por item</div>
+          <div><span class="plan-check" aria-hidden="true"></span> Divisão igual ou por valor</div>
           <div><span class="plan-check" aria-hidden="true"></span> Acerto via Pix + lembretes automáticos</div>
         </div>
         <a href="https://splity.app.br/register" class="plan-btn secondary">Criar conta grátis</a>
@@ -754,12 +649,14 @@
         <div class="plan-features">
           <div><span class="plan-check" aria-hidden="true"></span> Despesas ilimitadas por dia</div>
           <div><span class="plan-check" aria-hidden="true"></span> Scanner de notas com IA (30 por mês)</div>
+          <div><span class="plan-check" aria-hidden="true"></span> Conta de restaurante em que cada um marca o seu</div>
           <div><span class="plan-check" aria-hidden="true"></span> Despesas recorrentes mensais</div>
           <div><span class="plan-check" aria-hidden="true"></span> Gastos pessoais</div>
           <div><span class="plan-check" aria-hidden="true"></span> Estatísticas por grupo e controle geral de gastos com gráficos</div>
           <div><span class="plan-check" aria-hidden="true"></span> Extrato PDF do grupo</div>
         </div>
-        <a href="https://splity.app.br/register" class="plan-btn primary">Testar 7 dias grátis</a>
+        <a href="https://testflight.apple.com/join/ZAApR7mg" class="plan-btn primary">Testar 7 dias grátis</a>
+        <div class="plan-note">No plano mensal, pelo app do iPhone (beta)</div>
       </div>
     </div>
   </div>
@@ -773,9 +670,9 @@
       <details class="faq-item fade up" data-fade><summary>Meus amigos precisam ter o Splity?</summary><p>Não. Quem não tem o app entra no grupo só com o nome, e você divide as despesas normalmente. Quando a pessoa quiser, ela cria a conta pelo convite (só nome, e-mail e senha) e assume o lugar dela, com tudo o que já foi lançado. Dá pra usar pelo app no iPhone ou pelo navegador.</p></details>
       <details class="faq-item fade up" data-fade><summary>Como funciona o acerto via Pix?</summary><p>No fechamento, o Splity mostra quem paga quem e a chave Pix de quem recebe, pronta pra copiar. O Pix em si você faz no app do seu banco, o Splity não movimenta dinheiro.</p></details>
       <details class="faq-item fade up" data-fade><summary>Quanto custa?</summary><p>O plano Básico é grátis para sempre, com até 5 despesas por dia. O Premium custa R$ 12,99 por mês (com 7 dias grátis para testar) ou R$ 129,90 por ano (12 meses pelo preço de 10). No iPhone com iOS 26.4 ou mais novo, o anual também pode ser pago em 12 parcelas de R$ 10,90, com compromisso de 12 meses. O Premium libera despesas ilimitadas, scanner de notas com IA, estatísticas e extrato em PDF.</p></details>
-      <details class="faq-item fade up" data-fade><summary>Como cancelo o Premium?</summary><p>Direto nos Ajustes do iPhone, em Assinaturas (ou na Google Play). O cancelamento interrompe a renovação, e o acesso continua até o fim do período já pago.</p></details>
-      <details class="faq-item fade up" data-fade><summary>Funciona no Android?</summary><p>Hoje o app está em beta para iPhone, e o Splity também abre no navegador do celular ou do computador. A versão Android está em desenvolvimento.</p></details>
-      <details class="faq-item fade up" data-fade><summary>Posso usar em viagem internacional?</summary><p>Sim, o app tem um seletor com várias moedas, útil para quando o grupo gasta fora do Brasil.</p></details>
+      <details class="faq-item fade up" data-fade><summary>Como cancelo o Premium?</summary><p>Direto nos Ajustes do iPhone, em Assinaturas. O cancelamento interrompe a renovação, e o acesso continua até o fim do período já pago.</p></details>
+      <details class="faq-item fade up" data-fade><summary>Funciona no Android?</summary><p>Hoje o app está em beta para iPhone, e o Splity também abre no navegador do celular ou do computador. A versão Android está em desenvolvimento. Por enquanto, o Premium é assinado só pelo app do iPhone.</p></details>
+      <details class="faq-item fade up" data-fade><summary>Posso usar em viagem internacional?</summary><p>Sim, cada grupo pode usar uma moeda diferente. O app não faz conversão entre elas.</p></details>
       <details class="faq-item fade up" data-fade><summary>Meus dados estão seguros?</summary><p>Tratamos seus dados conforme a LGPD. Os detalhes estão na Política de Privacidade, e você pode excluir a sua conta pelo próprio app, em Perfil.</p></details>
     </div>
   </div>
@@ -791,6 +688,8 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">Splity</div>
@@ -803,19 +702,20 @@
 
 <script>
   // Toggle mensal/anual do card Premium (so exibicao - a cobranca e feita
-  // pela App Store/Google Play, ver billing-note)
+  // pela App Store, ver billing-note)
   let isAnnual = false;
   function toggleBilling() {
     isAnnual = !isAnnual;
     document.getElementById('billing-track').classList.toggle('annual', isAnnual);
+    document.getElementById('billing-track').setAttribute('aria-checked', String(isAnnual));
     document.getElementById('label-mensal').classList.toggle('active', !isAnnual);
     document.getElementById('label-anual').classList.toggle('active', isAnnual);
     document.getElementById('premium-amount').textContent = isAnnual ? 'R$ 129,90' : 'R$ 12,99';
     document.getElementById('premium-period').textContent = isAnnual ? ' /ano' : ' /mês';
     document.getElementById('premium-equiv').textContent = isAnnual ? '12 meses pelo preço de 10' : '';
     document.getElementById('billing-note').textContent = isAnnual
-      ? 'Cobrança anual de uma só vez, pela App Store ou Google Play'
-      : 'Cobrança mensal recorrente pela App Store ou Google Play';
+      ? 'Cobrança anual de uma só vez, pela App Store'
+      : 'Cobrança mensal recorrente pela App Store';
   }
 
   // Fade-in on scroll
@@ -827,175 +727,58 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('[data-fade]').forEach((el) => observer.observe(el));
 
-  // Demo animado do mockup do app — segue o fluxo real: aba Grupos → "+" →
-  // folha "Novo grupo" → Adicionar amigos → convites enviados.
-  const AMIGOS = [
-    { nome: 'Mafê', iniciais: 'M', bg: '#dcfce7', fg: '#16a34a' },
-    { nome: 'Fabi', iniciais: 'F', bg: '#fef3c7', fg: '#92400e' },
-    { nome: 'Isis', iniciais: 'I', bg: '#fce7f3', fg: '#9d174d' },
-    { nome: 'Arthur', iniciais: 'A', bg: '#ede9fe', fg: '#5b21b6' },
-    { nome: 'Alexandre', iniciais: 'AL', bg: '#dbeafe', fg: '#1d4ed8' },
-    { nome: 'Pedro', iniciais: 'P', bg: '#ffedd5', fg: '#c2410c' },
-  ];
-  const ACCENT = '#4f46e5';
-  const steps = document.querySelectorAll('.ios-step');
-  const mockScreen = document.querySelector('.ios-screen');
-  const amigosList = document.getElementById('amigosList');
-  const nomeDigitadoEl = document.getElementById('nomeDigitado');
-  const nomePlaceholderEl = document.getElementById('nomePlaceholder');
-  const cursorEl = document.getElementById('cursorPipe');
-  const fabBtn = document.getElementById('fabBtn');
-  const novoGrupoCard = document.getElementById('novoGrupoCard');
-  const mockDim = document.getElementById('mockDim');
-  const mockSheet = document.getElementById('mockSheet');
-  const iconBtn = document.getElementById('iconBtn');
-  const criarBtn = document.getElementById('criarBtn');
-  const mockCta = document.getElementById('mockCta');
-  const mockToast = document.getElementById('mockToast');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const storyImgs = document.querySelectorAll('.story-screen img');
+  const storyDots = document.querySelectorAll('.story-dots button');
+  const storySteps = document.querySelectorAll('.story-step');
+  const storyVisual = document.querySelector('.story-visual');
+  const showcase = document.querySelector('.showcase');
+  const narrow = window.matchMedia('(max-width: 768px)');
+  let current = 0;
 
-  amigosList.innerHTML = AMIGOS.map((a, i) => `
-    <div class="mock-friend">
-      <div class="mock-friend-avatar" style="background:${a.bg};color:${a.fg};">${a.iniciais}</div>
-      <div style="flex:1;font-size:15.5px;font-weight:600;">${a.nome}</div>
-      <div class="mock-check" data-i="${i}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-    </div>
-  `).join('');
-  const checkEls = amigosList.querySelectorAll('.mock-check');
-
-  // Cada passo do demo pertence a uma aba (Início ou Grupos) — troca a
-  // aba destacada na barra junto com o passo, pra parecer navegação real.
-  const tabInicio = document.querySelector('.ios-tab[data-tab="inicio"]');
-  const tabGrupos = document.querySelector('.ios-tab[data-tab="grupos"]');
-  const STEP_TAB = { inicio: 'inicio', grupos: 'grupos', amigos: 'grupos', 'grupos-home': 'grupos' };
-
-  function showStep(name) {
-    steps.forEach((s) => s.classList.toggle('active', s.dataset.step === name));
-    const tab = STEP_TAB[name] || 'inicio';
-    tabInicio.classList.toggle('active', tab === 'inicio');
-    tabGrupos.classList.toggle('active', tab === 'grupos');
-    // Adicionar amigos é uma página fora das abas: sem barra de abas, com o botão de convidar
-    mockScreen.classList.toggle('no-tabbar', name === 'amigos');
+  // Onde o texto do passo "da vez" deve estar: no meio da tela no computador;
+  // no celular, no meio do espaço que sobra embaixo do aparelho.
+  function focusY() {
+    if (!narrow.matches) return window.innerHeight / 2;
+    const bottom = 66 + storyVisual.offsetHeight;
+    return bottom + (window.innerHeight - bottom) / 2;
   }
-  function setSheet(open) { mockSheet.classList.toggle('open', open); mockDim.classList.toggle('open', open); }
-  function setCheck(i, on) {
-    const el = checkEls[i];
-    el.classList.toggle('checked', on);
-    el.style.borderColor = on ? ACCENT : '#cbd5e1';
-    el.style.background = on ? ACCENT : 'transparent';
+  function stepCenter(el) {
+    const first = el.firstElementChild.getBoundingClientRect();
+    const last = el.lastElementChild.getBoundingClientRect();
+    return (first.top + last.bottom) / 2;
   }
-  function press(el) { el.classList.add('press'); setTimeout(() => el.classList.remove('press'), 220); }
-  function setNome(txt) {
-    nomeDigitadoEl.textContent = txt;
-    nomePlaceholderEl.style.display = txt ? 'none' : 'inline';
+  function show(n) {
+    if (n === current) return;
+    current = n;
+    storyImgs.forEach((img, i) => { img.classList.toggle('on', i === n); img.setAttribute('aria-hidden', String(i !== n)); });
+    storyDots.forEach((d, i) => d.classList.toggle('on', i === n));
   }
-
-  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
-  let cursorOn = true;
-  if (!prefersReducedMotion) {
-    setInterval(() => { cursorOn = !cursorOn; cursorEl.style.display = cursorOn ? 'inline' : 'none'; }, 480);
-  }
-
-  const timers = [];
-  const t = (fn, ms) => timers.push(setTimeout(fn, ms));
-
-  // Roda no máximo duas vezes e para no estado final (não fica repetindo
-  // pra sempre sem controle) - e não começa um novo ciclo enquanto o
-  // mouse estiver em cima do mockup, pra não distrair quem tá lendo.
-  let cycleCount = 0;
-  const MAX_CYCLES = 2;
-  let hovering = false;
-  let waitingToRestart = false;
-  const phoneEl = document.querySelector('.ios-device');
-  if (phoneEl) {
-    phoneEl.addEventListener('mouseenter', () => { hovering = true; });
-    phoneEl.addEventListener('mouseleave', () => {
-      hovering = false;
-      if (waitingToRestart) { waitingToRestart = false; runDemo(); }
-    });
-  }
-
-  function resetDemo() {
-    checkEls.forEach((_, i) => setCheck(i, false));
-    fabBtn.classList.remove('active');
-    novoGrupoCard.style.outline = 'none';
-    setNome('');
-    iconBtn.textContent = 'Adicionar ícone';
-    setSheet(false);
-    mockScreen.classList.remove('show-cta');
-    mockToast.classList.remove('show');
-    mockCta.textContent = 'Convidar 0 pessoas';
-    showStep('inicio');
-  }
-
-  function runDemo() {
-    if (hovering) { waitingToRestart = true; return; }
-    cycleCount++;
-    timers.forEach(clearTimeout);
-    timers.length = 0;
-    resetDemo();
-
-    // Ritmo pensado pra dar tempo de ler cada tela (os amigos são marcados
-    // um a um, a ~0,5s cada — antes eram 90ms e passava rápido demais).
-    const INICIO = 3200;
-    const FRIEND_STEP = 520;
-    const TYPE_STEP = 130;
-    const nomeAlvo = 'Churrasco';
-
-    let at = INICIO;
-    t(() => showStep('grupos'), at);
-    at += 1800;
-    t(() => fabBtn.classList.add('active'), at);                 // toca no "+"
-    at += 700;
-    t(() => { fabBtn.classList.remove('active'); setSheet(true); }, at);   // abre a folha "Novo grupo"
-    at += 1100;
-    for (let i = 1; i <= nomeAlvo.length; i++) {
-      t(() => setNome(nomeAlvo.slice(0, i)), at + i * TYPE_STEP);
+  function onScroll() {
+    document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 8);
+    // Os cartões só começam a se mexer quando o celular do topo chega ao alto da tela.
+    if (!calm) {
+      const start = Math.max(0, showcase.getBoundingClientRect().top + window.scrollY - 100);
+      root.style.setProperty('--sy', Math.max(0, Math.min(window.scrollY - start, 600)));
     }
-    at += nomeAlvo.length * TYPE_STEP + 600;
-    t(() => { press(iconBtn); iconBtn.textContent = '🍖'; }, at);       // escolhe o ícone
-    at += 1100;
-    t(() => press(criarBtn), at);                                // "Criar grupo"
-    at += 450;
-    t(() => { setSheet(false); showStep('grupos-home'); novoGrupoCard.style.outline = '2px solid ' + ACCENT; novoGrupoCard.style.outlineOffset = '2px'; }, at);
-    at += 2200;
-    t(() => { novoGrupoCard.style.outline = 'none'; showStep('amigos'); mockScreen.classList.add('show-cta'); }, at);   // Convidar → Adicionar amigos
-    at += 1500;
-    AMIGOS.forEach((_, i) => {
-      t(() => { setCheck(i, true); mockCta.textContent = 'Convidar ' + (i + 1) + ' pessoa' + (i ? 's' : ''); }, at + i * FRIEND_STEP);
-    });
-    at += AMIGOS.length * FRIEND_STEP + 700;
-    t(() => press(mockCta), at);                                 // "Convidar 6 pessoas"
-    at += 450;
-    t(() => { mockScreen.classList.remove('show-cta'); showStep('grupos-home'); mockToast.classList.add('show'); novoGrupoCard.style.outline = '2px solid ' + ACCENT; novoGrupoCard.style.outlineOffset = '2px'; }, at);
-    at += 2600;
-    t(() => { mockToast.classList.remove('show'); novoGrupoCard.style.outline = 'none'; }, at);
-
-    if (cycleCount < MAX_CYCLES) {
-      t(runDemo, at + 1800);
-    }
+    const y = focusY();
+    let best = 0, dist = Infinity;
+    storySteps.forEach((el, i) => { const d = Math.abs(stepCenter(el) - y); if (d < dist) { dist = d; best = i; } });
+    show(best);
   }
-
-  if (prefersReducedMotion) {
-    // Pula direto pro resultado final, sem digitar/marcar um por um.
-    novoGrupoCard.style.outline = 'none';
-    showStep('grupos-home');
-  } else {
-    runDemo();
-  }
-
-  // Parallax sutil no mockup do hero
-  const mock = document.querySelector('.hero-mockup-col');
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      if (mock && y < 900) mock.style.transform = `translateY(${y * 0.14}px)`;
-      ticking = false;
-    });
+    requestAnimationFrame(() => { onScroll(); ticking = false; });
   }, { passive: true });
+  storyDots.forEach((d, i) => d.addEventListener('click', () => {
+    window.scrollBy({ top: stepCenter(storySteps[i]) - focusY(), behavior: calm ? 'auto' : 'smooth' });
+  }));
+  onScroll();
+  // O Safari do iPhone só mostra o "apertado" dos botões se a página ouvir o toque.
+  document.addEventListener('touchstart', () => {}, { passive: true });
 </script>
 
 
