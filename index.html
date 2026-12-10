@@ -474,7 +474,7 @@
         <h1>A divisão que não <em>estraga a festa</em></h1>
         <p>Viagem, apê, churrasco: registre cada gasto em segundos e o Splity calcula quem paga quem. Sem planilha, sem climão, sem "depois a gente vê".</p>
         <a href="https://splity.app.br/register" class="hero-cta">Criar conta grátis <span style="font-family:var(--font-ui);">→</span></a>
-        <p class="hero-note">7 dias Premium grátis no iPhone · Cancele até 24h antes do fim e não paga nada</p>
+        <p class="hero-note">7 dias grátis no Premium mensal, pelo iPhone · Cancele até 24h antes do fim e não paga nada</p>
         <a class="hero-app" href="https://testflight.apple.com/join/ZAApR7mg" target="_blank" rel="noopener">Baixar o app para iPhone (beta) →</a>
       </div>
 
@@ -650,7 +650,7 @@
     <div class="plans-grid">
       <div class="plan-card fade left" data-fade>
         <div class="plan-name">Básico</div>
-        <div class="plan-price"><span class="amount">R$ 0</span><span class="period"> /para sempre</span></div>
+        <div class="plan-price"><span class="amount">R$ 0</span><span class="period"> / para sempre</span></div>
         <div class="plan-features">
           <div><span class="plan-check" aria-hidden="true"></span> Até 10 grupos</div>
           <div><span class="plan-check" aria-hidden="true"></span> Até 5 despesas por dia</div>
@@ -662,7 +662,7 @@
       <div class="plan-card featured fade right" data-fade>
         <div class="plan-popular">Recomendado</div>
         <div class="plan-name">Premium</div>
-        <div class="plan-price"><span class="amount" id="premium-amount">R$ 12,99</span><span class="period" id="premium-period"> /mês</span></div>
+        <div class="plan-price"><span class="amount" id="premium-amount">R$ 12,99</span><span class="period" id="premium-period"> / mês</span></div>
         <div class="billing-note" id="premium-equiv" style="margin:-14px 0 8px;"></div>
         <div class="plan-features">
           <div><span class="plan-check" aria-hidden="true"></span> Despesas ilimitadas por dia</div>
@@ -673,8 +673,8 @@
           <div><span class="plan-check" aria-hidden="true"></span> Estatísticas por grupo e controle geral de gastos com gráficos</div>
           <div><span class="plan-check" aria-hidden="true"></span> Extrato PDF do grupo</div>
         </div>
-        <a href="https://testflight.apple.com/join/ZAApR7mg" class="plan-btn primary">Testar 7 dias grátis</a>
-        <div class="plan-note">No plano mensal, pelo app do iPhone (beta)</div>
+        <a href="https://testflight.apple.com/join/ZAApR7mg" class="plan-btn primary" id="premium-btn">Testar 7 dias grátis</a>
+        <div class="plan-note" id="premium-note">No plano mensal, pelo app do iPhone (beta)</div>
       </div>
     </div>
   </div>
@@ -702,7 +702,7 @@
     <h2>Na próxima vez, você já tem o Splity no celular.</h2>
     <p>Crie o grupo antes do primeiro gasto e ninguém precisa cobrar ninguém depois.</p>
     <a href="https://splity.app.br/register" class="cta-btn">Criar conta grátis</a>
-    <div class="cta-note">Grátis para sempre no plano Básico · Premium por R$ 12,99/mês ou R$ 129,90/ano</div>
+    <div class="cta-note">Grátis para sempre no plano Básico · Premium por R$ 12,99 / mês ou R$ 129,90 / ano</div>
   </div>
 </section>
 
@@ -729,8 +729,11 @@
     document.getElementById('label-mensal').classList.toggle('active', !isAnnual);
     document.getElementById('label-anual').classList.toggle('active', isAnnual);
     document.getElementById('premium-amount').textContent = isAnnual ? 'R$ 129,90' : 'R$ 12,99';
-    document.getElementById('premium-period').textContent = isAnnual ? ' /ano' : ' /mês';
+    document.getElementById('premium-period').textContent = isAnnual ? ' / ano' : ' / mês';
     document.getElementById('premium-equiv').textContent = isAnnual ? '12 meses pelo preço de 10' : '';
+    // O teste grátis só existe no plano mensal.
+    document.getElementById('premium-btn').textContent = isAnnual ? 'Assinar plano anual' : 'Testar 7 dias grátis';
+    document.getElementById('premium-note').textContent = isAnnual ? 'Pelo app do iPhone (beta), sem teste grátis' : 'No plano mensal, pelo app do iPhone (beta)';
     document.getElementById('billing-note').textContent = isAnnual
       ? 'Cobrança anual de uma só vez, pela App Store'
       : 'Cobrança mensal recorrente pela App Store';
