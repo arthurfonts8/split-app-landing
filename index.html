@@ -138,10 +138,9 @@
     .float i { width: 36px; height: 36px; border-radius: 11px; background: var(--brand-light); display: grid; place-items: center; flex: none; }
     .float svg { width: 19px; height: 19px; fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .float b { color: var(--brand); }
-    .float-1 { top: 7.5%; left: -132px; --k: -0.10; --from: 70px; animation-delay: 0.25s; }
     .float-2 { top: 40%; right: -92px; --k: -0.18; --from: -70px; animation-delay: 0.4s; }
-    .float-3 { top: 63%; left: -84px; --k: -0.06; --from: 70px; animation-delay: 0.55s; }
-    .float-4 { top: 82%; right: -70px; --k: -0.13; --from: -70px; animation-delay: 0.7s; }
+    .float-3 { top: 74.5%; left: -84px; --k: -0.06; --from: 70px; animation-delay: 0.55s; }
+    .float-4 { top: 81%; right: -70px; --k: -0.13; --from: -70px; animation-delay: 0.7s; }
     @keyframes floatIn { from { opacity: 0; translate: var(--from) 0; scale: 0.85; } to { opacity: 1; translate: 0 0; scale: 1; } }
     @media (max-width: 768px) {
       .showcase { --pw: min(272px, 70vw); }
@@ -149,12 +148,12 @@
       .float small { font-size: 11px; }
       .float i { width: 28px; height: 28px; border-radius: 9px; }
       .float svg { width: 15px; height: 15px; }
-      .float-1 { left: -50px; } .float-2 { right: -52px; } .float-3 { left: -46px; } .float-4 { right: -40px; }
+      .float-2 { right: -52px; } .float-3 { left: -46px; } .float-4 { right: -40px; }
     }
     /* Telas médias: sobra pouco à direita do celular */
     @media (min-width: 769px) and (max-width: 1100px) {
       .showcase { --pw: 270px; }
-      .float-1 { left: -100px; } .float-2 { right: -22px; } .float-3 { left: -70px; } .float-4 { right: -18px; }
+      .float-2 { right: -22px; } .float-3 { left: -70px; } .float-4 { right: -18px; }
     }
     @media (prefers-reduced-motion: reduce) { .float { animation: none; transform: none; } }
 
@@ -483,7 +482,6 @@
           <div class="phone">
             <div class="phone-screen"><img src="/telas/1-inicio.jpg" width="660" height="1434" alt="Tela inicial do Splity com o saldo dos grupos" fetchpriority="high" /></div>
           </div>
-          <div class="float float-1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i><span>Fabi te deve <b>R$ 84,15</b><small>Viagem Búzios</small></span></div>
           <div class="float float-2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L22 7H5.1"/></svg></i><span>Mercado · R$ 386,40<small>Você pagou</small></span></div>
           <div class="float float-3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></svg></i><span>Chave Pix copiada<small>É só colar no banco</small></span></div>
           <div class="float float-4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></i><span>Tudo acertado<small>Futebol de quinta</small></span></div>
